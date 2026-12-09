@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>[프로젝트명] 브랜딩 | [이름] 포트폴리오</title>
+  <script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Noto+Sans+KR:wght@400;700&display=swap">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-6-6 6 6 6"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1Z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2m0 15v2M2.5 12h2m15 0h2M5.3 5.3l1.4 1.4m10.6 10.6 1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><circle cx="9" cy="10" r="1.5"/><path d="m20.5 16-4.5-4.5-8.5 8"/></symbol>
+    <symbol id="i-check-circle-filled" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="m7.8 12.3 2.9 2.9 5.6-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<header class="site-header">
+  <div class="container">
+    <a class="logo" href="index.html"><span class="mark" aria-hidden="true"></span>[이름]</a>
+    <nav class="gnb" aria-label="주 메뉴">
+      <a class="nav-link hide-s" href="index.html#projects" aria-current="page">프로젝트</a>
+      <a class="nav-link" href="works.html">모든 작업</a>
+      <a class="nav-link" href="career.html">경력</a>
+      <span class="sep" aria-hidden="true"></span>
+      <button class="btn ghost icon theme-toggle" type="button" aria-label="다크 테마로 전환">
+        <svg class="ico i-moon"><use href="#i-moon"/></svg>
+        <svg class="ico i-sun"><use href="#i-sun"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <!--
+    ▶ 대표 프로젝트 01 · 브랜딩 상세 페이지 (모든 내용은 이 파일에 직접 적혀 있음 — 스크립트가 만드는 내용 없음)
+    - 연결된 곳 : 메인(index.html) 대표 프로젝트 01 · 히어로 '대표작' 미리보기 · 모든 작업(works.html) 브랜딩 대표작 카드
+    - 구성 : UI/UX 상세 페이지(project-case.html)와 같은 '왼쪽 목차 + 장' 구조
+    - 반복되는 덩어리는 '▼' 주석부터 '▲' 주석까지가 한 단위. 복사하면 하나 늘고, 지우면 하나 준다.
+    - 이미지 넣기 : <div class="ph">…</div> 를 <img src="images/파일명.jpg" alt="설명"> 로 교체
+                    (칸 비율은 바깥 class 로 정해짐: r-16x9 · r-3x4 · r-1x1 · r-21x9, 칸에 맞게 자동으로 잘림)
+    - 기여도 : style="--p:90%" (막대 길이) 와 [90%] (글자) 두 곳을 같은 숫자로
+    - 목차 : 왼쪽 목차의 href="#c1" 과 아래 장의 id="c1" 이 짝. 장을 지우면 목차 줄도 함께 지운다.
+  -->
+  <a class="btn ghost back" href="index.html#projects"><svg class="ico-s"><use href="#i-arrow-left"/></svg>프로젝트 목록</a>
+
+  <!-- 맨 위: 분야·회사·연도 태그 / 제목 / 한 줄 요약 / 대표 이미지 -->
+  <section class="p-hero">
+    <div class="tags">
+      <span class="tag pink bold">브랜딩</span>
+      <span class="tag">[회사명]</span>
+      <span class="tag">[브랜드명]</span>
+      <span class="lighter t-13 num">[YYYY]</span>
+    </div>
+    <h1 class="t-36">[프로젝트명] 신규 서비스 BI·브랜드 가이드 구축</h1>
+    <div class="thumb r-16x9"><div class="ph"><span><svg class="ico-s"><use href="#i-image"/></svg>최종 결과물 대표 컷 — 로고 키비주얼 16:9</span></div></div>
+  </section>
+
+  <!-- 요약 — 한 칸 = <div><dt>항목</dt><dd>내용</dd></div>. 필요 없는 칸은 통째로 지운다 (빈자리는 자동으로 채워짐) -->
+  <dl class="p-meta card">
+    <div><dt>소속 회사</dt><dd>[회사명]</dd></div>
+    <div><dt>기간</dt><dd class="num">[YYYY.MM–YYYY.MM] ([N]개월)</dd></div>
+    <div><dt>내 역할</dt><dd>[BI 디자인, 브랜드 가이드 제작]</dd></div>
+    <div><dt>기여도</dt><dd class="progress"><span class="bar"><i style="--p:90%"></i></span><span class="pct">[90%]</span></dd></div>
+    <div><dt>팀 구성</dt><dd>[기획 1, 디자인 1(본인)]</dd></div>
+    <div><dt>산출물</dt><dd>[로고, 컬러·서체 규칙, 가이드북 PDF]</dd></div>
+    <div><dt>적용 범위</dt><dd>[웹, 앱, 인쇄물, 사인물]</dd></div>
+    <div><dt>도구</dt><dd>[Illustrator, Figma]</dd></div>
+  </dl>
+
+  <div class="case">
+    <nav class="toc" aria-label="목차">
+      <p>목차</p>
+      <a href="#c1"><span class="n">1</span>과제</a>
+      <a href="#c2"><span class="n">2</span>제약 조건</a>
+      <a href="#c3"><span class="n">3</span>판단과 과정</a>
+      <a href="#c4"><span class="n">4</span>결과물</a>
+      <a href="#c5"><span class="n">5</span>돌아보며</a>
+    </nav>
+
+    <div>
+      <!-- 1 과제 -->
+      <section class="chapter" id="c1">
+        <div class="ch-head"><span class="ch-num">1</span><h2 class="t-24">과제</h2></div>
+        <p>다입찰(dabid)은 나라장터 입찰 공고를 조건에 맞춰 골라 보내 주는 입찰정보 알리미입니다. 디자인 시스템(v11)으로 화면은 정돈돼 가는데, 정작 서비스의 얼굴인 로고는 구버전과 시안이 섞여 쓰이고 있었습니다. 화면마다 로고 크기와 색이 달라 보였고, 어두운 배경이나 파비콘처럼 작은 자리에서는 형태가 뭉개졌습니다. 디자이너로서 시스템의 출발점이 되는 로고부터 바로잡아야 한다고 판단해 작업을 시작했습니다.</p>
+        <p>목표는 어떤 크기·배경에서도 형태가 무너지지 않는 로고였습니다. 기준은 세 가지로 잡았습니다. 첫째, 16px 파비콘에서도 알아볼 수 있는 단순한 심볼. 둘째, 한글 ‘다입찰’의 굵은 획과 영문 ‘DABID’의 넓은 자간이 한 덩어리로 보이는 균형. 셋째, 디자인 시스템의 파랑 계열과 바로 이어지는 색. 결과물은 Primary·White·Favicon 세 파일로 묶어 누가 써도 같은 로고가 나오게 했습니다.</p>
+        <div class="thumb r-16x9"><div class="ph"><span><svg class="ico-s"><use href="#i-image"/></svg>기존 로고·사용 사례 / 문제 지점</span></div></div>
+      </section>
+
+      <!-- 2 제약 조건 — 카드 하나 = <li class="card constraint"> 한 줄 (태그 + 설명) -->
+      <section class="chapter" id="c2">
+        <div class="ch-head"><span class="ch-num">2</span><h2 class="t-24">제약 조건</h2></div>
+        <ul class="grid-2">
+          <li class="card constraint"><span class="tag orange bold">일정</span><span>디자인 시스템 v11 화면 작업과 병행하며 약 한 달 안에 확정 (2026-10-15)</span></li>
+          <li class="card constraint"><span class="tag orange bold">기존 브랜드</span><span>디자인 시스템 v11의 파랑 색과 서체 분위기를 그대로 이어받아 화면 안에서 튀지 않을 것</span></li>
+          <li class="card constraint"><span class="tag orange bold">사용 환경</span><span>16px 파비콘부터 인쇄물까지, 흰 배경과 어두운 배경 모두에서 형태와 대비가 유지될 것</span></li>
+          <li class="card constraint"><span class="tag orange bold">이해관계자</span><span>기획(서비스 성격 정의), 개발(SVG·파비콘 적용), 대표(최종 선택) — 디자인 근거를 말로 설득해야 했음</span></li>
+        </ul>
+      </section>
+
+      <!-- 3 판단과 과정 -->
+      <section class="chapter" id="c3">
+        <div class="ch-head"><span class="ch-num">3</span><h2 class="t-24">판단과 과정</h2></div>
+        <p>[설명] 방향을 어떻게 정했고 어떤 기준으로 로고 시안을 골랐는지.</p>
+        <!-- 로고 시안 비교 — 한 칸 = <li class="card option"> 한 줄. 고른 안에는 class 에 pick 추가
+             태그: 버림 = tag / 채택 = tag green bold / 일부 반영 = tag cobalt -->
+        <ul class="grid-2 options">
+          <li class="card option"><div class="thumb r-16x9 logo"><img src="images/branding/logo-option-2.png" alt="다입찰 로고 A안: '다'를 감싼 선과 별 모양, 아래 DABID"></div><span class="tag">A안</span><p>[설명]</p></li>
+          <li class="card option"><div class="thumb r-16x9 logo"><img src="images/branding/logo-option-3.png" alt="다입찰 로고 B안: 심볼과 두 가지 파랑 글자"></div><span class="tag">B안</span><p>[설명]</p></li>
+          <li class="card option"><div class="thumb r-16x9 logo"><img src="images/branding/logo-option-4.png" alt="다입찰 로고 C안: 육각형 안의 돋보기 아이콘"></div><span class="tag">C안</span><p>[설명]</p></li>
+          <li class="card option pick"><div class="thumb r-16x9 logo"><img src="images/branding/logo-option-5.png" alt="다입찰 로고 D안(채택): 열쇠 모양 심볼, 파란 '다', 위에 DABID, 아래 '입찰'"></div><span class="tag green bold"><svg class="ico-s"><use href="#i-check-circle-filled"/></svg>D안 · 채택</span><p>[고른 이유]</p></li>
+        </ul>
+
+        <!-- 협업 — 한 줄 = <div class="li"><b>상대</b><span>내용</span></div> -->
+        <h3 class="t-17 sub-h"><b>협업</b></h3>
+        <div class="list card collab">
+          <div class="li"><b>기획</b><span>[서비스 이름·성격을 함께 정한 과정]</span></div>
+          <div class="li"><b>마케팅</b><span>[캠페인·홍보물에서 먼저 써 보고 조정한 점]</span></div>
+          <div class="li"><b>상급자·대표</b><span>[받은 피드백과 바꾼 점]</span></div>
+        </div>
+      </section>
+
+      <!-- 4 결과물 — 이미지 모음, 위에서부터 순서대로 쌓임
+           - 큰 이미지 한 장 : <div class="thumb r-16x9">…</div> (가로로 긴 것은 r-21x9)
+           - 두 장 나란히    : <div class="grid-2"> 안에 thumb 2개 / 세 장 나란히 : <div class="grid-3"> 안에 thumb 3개
+           - 필요 없는 줄은 통째로 지우고, 필요한 줄은 복사해서 늘린다 -->
+      <section class="chapter" id="c4">
+        <div class="ch-head"><span class="ch-num">4</span><h2 class="t-24">결과물</h2></div>
+        <div class="gallery">
+          <div class="grid-2">
+            <div class="thumb r-16x9 logo"><img src="images/branding/logo-final.png" alt="다입찰 최종 로고 기본형"></div>
+            <div class="thumb r-16x9 logo dark"><img src="images/branding/logo-final-white.png" alt="다입찰 최종 로고 흰색 버전(어두운 바탕용)"></div>
+          </div>
+          <div class="grid-3">
+            <div class="thumb r-1x1"><div class="ph"><span>컬러 팔레트</span></div></div>
+            <div class="thumb r-1x1"><div class="ph"><span>서체 규칙</span></div></div>
+            <div class="thumb r-1x1"><div class="ph"><span>그래픽 요소</span></div></div>
+          </div>
+          <div class="grid-2">
+            <div class="thumb r-3x4"><div class="ph"><span>가이드북 펼침면 1</span></div></div>
+            <div class="thumb r-3x4"><div class="ph"><span>가이드북 펼침면 2</span></div></div>
+          </div>
+          <div class="thumb r-21x9"><div class="ph"><span><svg class="ico-s"><use href="#i-image"/></svg>적용 사례 — 명함 · 웹 · 사인물</span></div></div>
+          <p class="caption">[캡션] [가이드 배포 후 실제 적용된 곳, 적용 과정에서 조정한 점 한 줄]</p>
+        </div>
+      </section>
+
+      <!-- 5 돌아보며 -->
+      <section class="chapter" id="c5">
+        <div class="ch-head"><span class="ch-num">5</span><h2 class="t-24">돌아보며</h2></div>
+        <dl class="card reflect">
+          <div><dt>배운 점</dt><dd>좋은 로고는 가장 큰 화면이 아니라 가장 작은 자리에서 판가름 난다는 것을 배웠습니다. 시안을 파비콘 크기로 줄여 보니 장식이 많은 안은 바로 무너졌고, 단순한 열쇠 심볼만 살아남았습니다. 또 디자인 근거를 ‘예뻐서’가 아니라 ‘작게 써도 읽혀서’처럼 기준으로 설명하자 의사결정이 훨씬 빨라졌습니다.</dd></div>
+          <div><dt>다시 한다면</dt><dd>처음부터 그리드와 비율을 정해 두고 심볼을 설계하겠습니다. 이번에는 확정 후에 여백 규정, 최소 사용 크기, 색상값을 다음 과제로 미뤘는데, 다시 한다면 로고와 함께 정의해 디자인 시스템 토큰으로 바로 연결하겠습니다.</dd></div>
+        </dl>
+      </section>
+    </div>
+  </div>
+
+  <!-- 아래 이동 버튼 — 대표 프로젝트 순서(01 브랜딩 → 02 UI/UX → 03 배너 → 04 인쇄 → 05 영상)대로 연결 -->
+  <nav class="pager" aria-label="다른 프로젝트">
+    <a class="card" href="index.html#projects"><small><svg class="ico-s"><use href="#i-arrow-left"/></svg>목록</small><b>프로젝트 목록</b></a>
+    <a class="card" href="project-case.html"><small>다음 · 02 UI/UX<svg class="ico-s"><use href="#i-arrow-right"/></svg></small><b>[입찰 공고 검색 화면 개편]</b></a>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <span>© 2026 [이름]</span>
+    <a href="mailto:your@email.com">[your@email.com]</a>
+  </div>
+</footer>
+
+<script src="assets/main.js"></script>
+<script src="assets/admin.js"></script>
+<script src="assets/editor.js"></script>
+</body>
+</html>

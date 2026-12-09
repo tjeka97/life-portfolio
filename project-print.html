@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>[프로젝트명] 인쇄 | [이름] 포트폴리오</title>
+  <script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Noto+Sans+KR:wght@400;700&display=swap">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-6-6 6 6 6"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1Z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2m0 15v2M2.5 12h2m15 0h2M5.3 5.3l1.4 1.4m10.6 10.6 1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><circle cx="9" cy="10" r="1.5"/><path d="m20.5 16-4.5-4.5-8.5 8"/></symbol>
+    <symbol id="i-check-circle-filled" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="m7.8 12.3 2.9 2.9 5.6-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<header class="site-header">
+  <div class="container">
+    <a class="logo" href="index.html"><span class="mark" aria-hidden="true"></span>[이름]</a>
+    <nav class="gnb" aria-label="주 메뉴">
+      <a class="nav-link hide-s" href="index.html#projects" aria-current="page">프로젝트</a>
+      <a class="nav-link" href="works.html">모든 작업</a>
+      <a class="nav-link" href="career.html">경력</a>
+      <span class="sep" aria-hidden="true"></span>
+      <button class="btn ghost icon theme-toggle" type="button" aria-label="다크 테마로 전환">
+        <svg class="ico i-moon"><use href="#i-moon"/></svg>
+        <svg class="ico i-sun"><use href="#i-sun"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <!--
+    ▶ 대표 프로젝트 04 · 인쇄 상세 페이지 (모든 내용은 이 파일에 직접 적혀 있음 — 스크립트가 만드는 내용 없음)
+    - 연결된 곳 : 메인(index.html) 대표 프로젝트 04 · 모든 작업(works.html) 인쇄 대표작 카드 · 경력(career.html) 관련 프로젝트
+    - 구성 : UI/UX 상세 페이지(project-case.html)와 같은 '왼쪽 목차 + 장' 구조
+    - 반복되는 덩어리는 '▼' 주석부터 '▲' 주석까지가 한 단위. 복사하면 하나 늘고, 지우면 하나 준다.
+    - 이미지 넣기 : <div class="ph">…</div> 를 <img src="images/파일명.jpg" alt="설명"> 로 교체
+                    (칸 비율은 바깥 class 로 정해짐: r-16x9 · r-3x4 · r-1x1 · r-21x9, 칸에 맞게 자동으로 잘림)
+    - 기여도 : style="--p:100%" (막대 길이) 와 [100%] (글자) 두 곳을 같은 숫자로
+    - 목차 : 왼쪽 목차의 href="#c1" 과 아래 장의 id="c1" 이 짝. 장을 지우면 목차 줄도 함께 지운다.
+  -->
+  <a class="btn ghost back" href="index.html#projects"><svg class="ico-s"><use href="#i-arrow-left"/></svg>프로젝트 목록</a>
+
+  <!-- 맨 위: 분야·회사·연도 태그 / 제목 / 한 줄 요약 / 대표 이미지 -->
+  <section class="p-hero">
+    <div class="tags">
+      <span class="tag orange bold">인쇄</span>
+      <span class="tag">[회사명]</span>
+      <span class="tag">[브랜드명]</span>
+      <span class="lighter t-13 num">[YYYY]</span>
+    </div>
+    <h1 class="t-36">[프로젝트명] 주간 마트 전단 템플릿 운영</h1>
+    <div class="thumb r-16x9"><div class="ph"><span><svg class="ico-s"><use href="#i-image"/></svg>최종 결과물 대표 컷 — 완성 전단 16:9</span></div></div>
+  </section>
+
+  <!-- 요약 — 한 칸 = <div><dt>항목</dt><dd>내용</dd></div>. 필요 없는 칸은 통째로 지운다 (빈자리는 자동으로 채워짐) -->
+  <dl class="p-meta card">
+    <div><dt>소속 회사</dt><dd>[회사명]</dd></div>
+    <div><dt>기간·회차</dt><dd class="num">[YYYY.MM–YYYY.MM], [N]회 운영</dd></div>
+    <div><dt>내 역할</dt><dd>[레이아웃 설계, 편집, 인쇄 감리]</dd></div>
+    <div><dt>기여도</dt><dd class="progress"><span class="bar"><i style="--p:100%"></i></span><span class="pct">[100%]</span></dd></div>
+    <div><dt>팀 구성</dt><dd>[영업 1, 디자인 1(본인)]</dd></div>
+    <div><dt>사양</dt><dd>[A3 양면, 아트지 150g, 4도]</dd></div>
+    <div><dt>협업</dt><dd>[영업팀, 인쇄소]</dd></div>
+    <div><dt>도구</dt><dd>[Illustrator, InDesign]</dd></div>
+  </dl>
+
+  <div class="case">
+    <nav class="toc" aria-label="목차">
+      <p>목차</p>
+      <a href="#c1"><span class="n">1</span>배경</a>
+      <a href="#c3"><span class="n">2</span>제작 과정</a>
+      <a href="#c4"><span class="n">3</span>결과물</a>
+      <a href="#c5"><span class="n">4</span>돌아보며</a>
+    </nav>
+
+    <div>
+      <!-- 1 배경 -->
+      <section class="chapter" id="c1">
+        <div class="ch-head"><span class="ch-num">1</span><h2 class="t-24">배경</h2></div>
+        <p>[배경] 이 일이 생긴 이유와 당시 상황.</p>
+        <p>[목표] 회사·팀이 정한 목표와 기준.</p>
+      </section>
+
+      <!-- 2 제작 과정 -->
+      <section class="chapter" id="c3">
+        <div class="ch-head"><span class="ch-num">2</span><h2 class="t-24">제작 과정</h2></div>
+        <p>[설명] 방향을 어떻게 정했고 어떤 기준으로 레이아웃을 골랐는지.</p>
+        <!-- 레이아웃 비교 — 한 칸 = <li class="card option"> 한 줄. 고른 안에는 class 에 pick 추가
+             태그: 버림 = tag / 채택 = tag green bold / 일부 반영 = tag cobalt -->
+        <ul class="grid-3 options">
+          <li class="card option"><div class="thumb r-3x4"><div class="ph"><span>A안</span></div></div><span class="tag">A안 · 버림</span><p>[버린 이유]</p></li>
+          <li class="card option pick"><div class="thumb r-3x4"><div class="ph"><span>B안</span></div></div><span class="tag green bold"><svg class="ico-s"><use href="#i-check-circle-filled"/></svg>B안 · 채택</span><p>[고른 이유]</p></li>
+          <li class="card option"><div class="thumb r-3x4"><div class="ph"><span>C안</span></div></div><span class="tag cobalt">C안 · 일부 반영</span><p>[반영한 부분]</p></li>
+        </ul>
+
+        <!-- 협업 — 한 줄 = <div class="li"><b>상대</b><span>내용</span></div> -->
+        <h3 class="t-17 sub-h"><b>협업</b></h3>
+        <div class="list card collab">
+          <div class="li"><b>영업</b><span>[상품·가격 정보를 받는 방식과 마감 규칙]</span></div>
+          <div class="li"><b>인쇄소</b><span>[교정쇄 확인, 색 보정 요청, 현장 감리]</span></div>
+          <div class="li"><b>상급자</b><span>[받은 피드백과 바꾼 점]</span></div>
+        </div>
+      </section>
+
+      <!-- 4 결과물 — 이미지 모음, 위에서부터 순서대로 쌓임
+           - 큰 이미지 한 장 : <div class="thumb r-16x9">…</div> (가로로 긴 것은 r-21x9)
+           - 두 장 나란히    : <div class="grid-2"> 안에 thumb 2개 / 세 장 나란히 : <div class="grid-3"> 안에 thumb 3개
+           - 필요 없는 줄은 통째로 지우고, 필요한 줄은 복사해서 늘린다 -->
+      <section class="chapter" id="c4">
+        <div class="ch-head"><span class="ch-num">3</span><h2 class="t-24">결과물</h2></div>
+        <div class="gallery">
+          <div class="grid-2">
+            <div class="thumb r-3x4"><div class="ph"><span>앞면</span></div></div>
+            <div class="thumb r-3x4"><div class="ph"><span>뒷면</span></div></div>
+          </div>
+          <div class="grid-3">
+            <div class="thumb r-1x1"><div class="ph"><span>디테일 1</span></div></div>
+            <div class="thumb r-1x1"><div class="ph"><span>디테일 2</span></div></div>
+            <div class="thumb r-1x1"><div class="ph"><span>디테일 3</span></div></div>
+          </div>
+          <div class="thumb r-21x9"><div class="ph"><span><svg class="ico-s"><use href="#i-image"/></svg>회차별 나열 — 운영 기간</span></div></div>
+          <p class="caption">[캡션] [N]회차 운영, [인쇄 감리 중 겪은 일 한 줄]</p>
+        </div>
+      </section>
+
+      <!-- 5 돌아보며 -->
+      <section class="chapter" id="c5">
+        <div class="ch-head"><span class="ch-num">4</span><h2 class="t-24">돌아보며</h2></div>
+        <dl class="card reflect">
+          <div><dt>배운 점</dt><dd>[배운 점]</dd></div>
+          <div><dt>다시 한다면</dt><dd>[다시 한다면 바꿀 것]</dd></div>
+        </dl>
+      </section>
+    </div>
+  </div>
+
+  <!-- 아래 이동 버튼 — 대표 프로젝트 순서(01 브랜딩 → 02 UI/UX → 03 배너 → 04 인쇄 → 05 영상)대로 연결 -->
+  <nav class="pager" aria-label="다른 프로젝트">
+    <a class="card" href="project-banner.html"><small><svg class="ico-s"><use href="#i-arrow-left"/></svg>이전 · 03 배너</small><b>[시즌·이벤트 프로모션 배너 운영]</b></a>
+    <a class="card" href="project-video.html"><small>다음 · 05 영상<svg class="ico-s"><use href="#i-arrow-right"/></svg></small><b>[서비스 소개 모션 영상 제작]</b></a>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <span>© 2026 [이름]</span>
+    <a href="mailto:your@email.com">[your@email.com]</a>
+  </div>
+</footer>
+
+<script src="assets/main.js"></script>
+<script src="assets/card-sync.js"></script>
+<script src="assets/admin.js"></script>
+<script src="assets/editor.js"></script>
+</body>
+</html>

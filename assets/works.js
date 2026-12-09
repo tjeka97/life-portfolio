@@ -21,6 +21,9 @@
   function cardsOf(cat) { var p = panelOf(cat); return p ? Array.prototype.slice.call(p.querySelectorAll('.w-card')) : []; }
   function tabOf(cat) { return tabs.filter(function (t) { return t.dataset.cat === cat; })[0]; }
 
+  /* 카드 고유 번호 (정렬해도 바뀌지 않음 — 관리자 편집 저장용) */
+  Array.prototype.forEach.call(document.querySelectorAll('.w-card'), function (c, i) { c.dataset.cid = i; });
+
   /* 탭별 개수 */
   tabs.forEach(function (t) { t.querySelector('.n').textContent = cardsOf(t.dataset.cat).length; });
 
@@ -48,7 +51,7 @@
     var ico = $('w-ico');
     ico.className = 'cat-ico ' + (tab.className.match(/hue-\w+/) || [''])[0];
     ico.innerHTML = '<svg class="ico"><use href="#' + tab.dataset.icon + '"/></svg>';
-    document.title = label + ' · 모든 작업 | [이름] 포트폴리오';
+    document.title = label + ' · 모든 작업 | 홍서담 포트폴리오';
 
     var featured = cards.filter(function (c) { return c.querySelector('.w-badge'); }).length;
     $('w-summary').innerHTML = '전체 <b class="num">' + cards.length + '</b>개' +
@@ -128,7 +131,7 @@
         ? '<video class="w-player" controls playsinline preload="metadata" src="' + esc(d.src) + '"' + (poster ? ' poster="' + esc(poster.getAttribute('src')) + '"' : '') + '></video>'
         : '<div class="w-player w-player-ph"><span class="w-play"><svg class="ico"><use href="#i-play-filled"/></svg></span><span class="t-14">영상 파일 연결 예정</span></div>';
     } else {
-      var imgs = list(d.images);
+      var imgs = d.imagesJson ? JSON.parse(d.imagesJson) : list(d.images); /* 관리자가 팝업에서 바꾼 이미지 목록이 있으면 그것을 씀 */
       top = '<div class="w-gallery">' + (imgs.length
         ? imgs.map(function (src) { return '<span class="thumb r-16x9"><img src="' + esc(src) + '" alt="' + esc(title) + '" loading="lazy"></span>'; }).join('')
         : thumbHtml(card)) + '</div>';
@@ -140,7 +143,8 @@
       ['내 역할', role ? esc(role.textContent) : ''],
       ['규격', chips(d.sizes)],
       ['사양', chips(d.spec)],
-      ['길이', dur ? esc(dur.textContent) : '']
+      ['길이', dur ? esc(dur.textContent) : ''],
+      ['사이트', card.hasAttribute('data-link') ? (d.link ? '<a href="' + esc(d.link) + '" target="_blank" rel="noopener">' + esc(d.link) + '</a>' : (window.PF_ADMIN ? '[링크 입력]' : '')) : '']
     ].filter(function (r) { return r[1]; });
 
     $('w-modal-tags').innerHTML = '<span class="tag bold ' + (hue === 'none' ? '' : hue) + '">' + esc(tab.querySelector('.label').textContent) + '</span>' +
@@ -148,12 +152,18 @@
     $('w-modal-title').textContent = title;
     $('w-modal-body').innerHTML = top + '<dl class="kv w-modal-kv">' +
       rows.map(function (r) { return '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>'; }).join('') + '</dl>';
+    /* UI/UX: 사이트 링크가 있으면 위쪽 이미지를 누르면 사이트가 새 창으로 열림 */
+    if (d.link) Array.prototype.forEach.call(document.getElementById('w-modal-body').querySelectorAll('.w-gallery .thumb'), function (t) {
+      var a = document.createElement('a'); a.href = d.link; a.target = '_blank'; a.rel = 'noopener'; a.title = '사이트 열기'; a.className = 'w-site';
+      t.parentNode.insertBefore(a, t); a.appendChild(t);
+    });
     if (typeof modal.showModal === 'function') modal.showModal(); else modal.setAttribute('open', '');
     $('w-modal-body').scrollTop = 0;
   }
 
   document.addEventListener('click', function (e) {
-    var card = e.target.closest('button.w-card');
+    if (e.target.closest('[contenteditable="true"], .wa-ctl')) return;
+    var card = e.target.closest('button.w-card, .w-card[data-pop]');
     if (card) openModal(card);
   });
   modal.addEventListener('click', function (e) {
@@ -163,5 +173,6 @@
     Array.prototype.forEach.call(modal.querySelectorAll('video'), function (v) { v.pause(); });
   });
 
+  window.PF_works = { refresh: function () { select(state.cat, false); } };
   select(new URLSearchParams(location.search).get('category'), false);
 })();

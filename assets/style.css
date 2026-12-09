@@ -494,8 +494,8 @@ a.li:hover .go { color: var(--color-text-accent-blue); }
 .feature:hover { box-shadow: var(--elevation-3); }
 .feature:hover .ph { transform: scale(1.015); }
 .feature .body { display: flex; flex-direction: column; padding: 16px 16px 16px 0; }
-.feature .tags { margin-bottom: 14px; }
-.feature h3 { margin-bottom: 8px; }
+.feature .tags { margin-bottom: 20px; }
+.feature h3 { margin-bottom: 32px; }
 .feature .desc { color: var(--color-text-neutral-light); margin-bottom: 20px; }
 .role-box {
   --r: var(--radius-12);
@@ -889,7 +889,8 @@ html:has(.modal[open]) { overflow: hidden; }
   background: var(--color-fill-accent-blue);
 }
 .contact-head .kicker { margin-bottom: 4px; }
-.contact-mail { color: var(--color-text-accent-blue); text-underline-offset: 6px; text-decoration-thickness: 2px; }
+.contact-mail { display: inline-flex; align-items: center; gap: 12px; color: var(--color-text-accent-blue); text-underline-offset: 6px; text-decoration-thickness: 2px; }
+.contact-mail .ico { width: 28px; height: 28px; }
 .contact-mail:hover { text-decoration-line: underline; }
 .contact .btn { background: var(--color-surface); box-shadow: var(--elevation-1); }
 .contact .btn:hover { background: var(--color-surface-high); box-shadow: var(--elevation-2); }
@@ -917,7 +918,8 @@ html:has(.modal[open]) { overflow: hidden; }
   .hero { padding: 48px 0 40px; }
   .intro.band { padding: 48px 0 40px; }
   .contact { padding: 28px 20px; }
-  .contact-mail { font-size: 22px; line-height: 28px; }
+  .contact-mail { font-size: 22px; line-height: 28px; gap: 8px; }
+  .contact-mail .ico { width: 22px; height: 22px; }
   .contact .btn-group { width: 100%; }
   .glance-facts dd { font-size: 18px; line-height: 24px; }
 }
@@ -988,3 +990,22 @@ html:has(.modal[open]) { overflow: hidden; }
 .thumb.tall { aspect-ratio: auto; }
 .thumb.tall img { display: block; height: auto; object-fit: initial; }
 .w-card:hover .thumb.tall img, .option:hover .thumb.tall img { transform: none; }
+.logo .logo-img { width: 24px; height: 24px; display: block; }
+.w-gallery .thumb img { object-fit: contain; }
+.w-site { display: block; cursor: pointer; }
+.w-gallery { grid-template-columns: minmax(0, 1fr); }
+
+/* 결과물 영역 사이트 주소 줄 — "사이트 : 주소" (라벨은 CSS로 붙여 글 편집 순서에 영향 없음) */
+.chapter .site-row { margin: 0 0 20px; font-size: 16px; color: var(--color-text-neutral-light); }
+.chapter .site-row::before { content: "사이트 : "; font-weight: 600; color: var(--color-text-neutral); }
+.chapter .site-row .site-text { margin: 0; color: var(--color-text-accent-blue); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.chapter .site-row .site-text:hover { text-decoration-thickness: 2px; }
+.chapter .site-row .site-text.empty { border: 0; }
+
+/* 핵심 화면 카드 — 설명 아래 '바로가기 →' 글 링크 */
+.screen .go-link { display: inline-flex; align-items: center; gap: 4px; margin-top: 10px; font-size: 14px; font-weight: 600; color: var(--color-text-accent-blue); text-decoration: none; }
+.screen .go-link span { transition: transform .15s ease; }
+.screen .go-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.screen .go-link:hover span { transform: translateX(2px); }
+.screen .go-link:focus-visible { outline: 2px solid var(--color-text-accent-blue); outline-offset: 2px; border-radius: 4px; }
+@media (prefers-reduced-motion: reduce) { .screen .go-link span { transition: none; } }

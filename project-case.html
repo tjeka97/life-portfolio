@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- 프로젝트마다 복사: project-01.html, project-02.html ... -->
-  <title>[프로젝트명] UI/UX | [이름] 포트폴리오</title>
+  <title>[프로젝트명] UI/UX | 홍서담 포트폴리오</title>
   <script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,7 +26,7 @@
 
 <header class="site-header">
   <div class="container">
-    <a class="logo" href="index.html"><span class="mark" aria-hidden="true"></span>[이름]</a>
+    <a class="logo" href="index.html"><img class="logo-img" src="images/logo-8block.png" alt="" width="24" height="24">8Block</a>
     <nav class="gnb" aria-label="주 메뉴">
       <a class="nav-link hide-s" href="index.html#projects" aria-current="page">프로젝트</a>
       <a class="nav-link" href="works.html">모든 작업</a>
@@ -64,6 +64,7 @@
     </div>
     <h1 class="t-36">[프로젝트명] 입찰 공고 검색 화면 개편</h1>
     <div class="thumb r-16x9"><div class="ph"><span><svg class="ico-s"><use href="#i-image"/></svg>최종 결과물 대표 컷 — 개선 후 화면 16:9</span></div></div>
+    <!-- 사이트 링크 — 관리자: [글 편집]을 켜고 버튼을 누르면 주소 입력. 주소가 없으면 뷰어에게는 버튼이 안 보임 -->
   </section>
 
   <!-- ① 요약 — 한 칸 = <div><dt>항목</dt><dd>내용</dd></div>. 필요 없는 칸은 통째로 지운다 -->
@@ -71,10 +72,10 @@
     <div><dt>소속 회사</dt><dd>[회사명]</dd></div>
     <div><dt>서비스</dt><dd>[서비스명, 플랫폼]</dd></div>
     <div><dt>기간</dt><dd class="num">[YYYY.MM–YYYY.MM] ([N]개월)</dd></div>
-    <div><dt>상태</dt><dd><span class="status">[운영 중]</span></dd></div>
+    <div><dt>기여도</dt><dd class="progress"><span class="bar"><i style="--p:100%"></i></span><span class="pct">[100%]</span></dd></div>
     <div><dt>팀 구성</dt><dd>[기획 1, 개발 3, 디자인 1(본인)]</dd></div>
     <div><dt>내 역할</dt><dd>[UX 설계, UI 디자인 전담]</dd></div>
-    <div><dt>기여도</dt><dd class="progress"><span class="bar"><i style="--p:100%"></i></span><span class="pct">[100%]</span></dd></div>
+    <div><dt>상태</dt><dd><span class="status">[운영 중]</span></dd></div>
     <div><dt>도구</dt><dd>[Figma, Illustrator]</dd></div>
   </dl>
 
@@ -101,10 +102,10 @@
         <p>[설명] 문제를 어떻게 정의했고 어떤 기준으로 안을 골랐는지.</p>
         <!-- 시안 비교 — 한 칸 = <li class="card option"> 한 줄. 고른 안에는 class 에 pick 추가
              태그: 버림 = tag / 채택 = tag green bold / 일부 반영 = tag cobalt -->
-        <ul class="grid-3 options">
-          <li class="card option"><div class="thumb r-3x4"><div class="ph"><span>A안</span></div></div><span class="tag">A안 · 버림</span><p>[버린 이유]</p></li>
-          <li class="card option pick"><div class="thumb r-3x4"><div class="ph"><span>B안</span></div></div><span class="tag green bold"><svg class="ico-s"><use href="#i-check-circle-filled"/></svg>B안 · 채택</span><p>[고른 이유]</p></li>
-          <li class="card option"><div class="thumb r-3x4"><div class="ph"><span>C안</span></div></div><span class="tag cobalt">C안 · 일부 반영</span><p>[반영한 부분]</p></li>
+        <ul class="grid-2 options">
+          <li class="card option"><div class="thumb r-16x9"><img src="images/case-optA.jpg" alt="A안 시안"></div><span class="tag">A안 · 버림</span><p>[버린 이유]</p></li>
+          <li class="card option pick"><div class="thumb r-16x9"><img src="images/case-optB.jpg" alt="B안 시안"></div><span class="tag green bold"><svg class="ico-s"><use href="#i-check-circle-filled"/></svg>B안 · 채택</span><p>[고른 이유]</p></li>
+          <li class="card option" hidden style="display:none" aria-hidden="true"><!-- C안: 제거 (저장된 수정 순서가 밀리지 않도록 숨김으로 둠) --><div class="thumb r-3x4"><div class="ph"><span>C안</span></div></div><span class="tag cobalt">C안 · 일부 반영</span><p>[반영한 부분]</p></li>
         </ul>
 
         <!-- 협업 — 한 줄 = <div class="li"><b>상대</b><span>내용</span></div> -->
@@ -119,24 +120,39 @@
       <!-- ⑤ 결과물 -->
       <section class="chapter" id="c4">
         <div class="ch-head"><span class="ch-num">3</span><h2 class="t-24">결과물</h2></div>
+        <p class="site-row"><a class="site-link site-text" data-link-edit data-link-text href="https://kpgroup-dabidai.vercel.app" target="_blank" rel="noopener">kpgroup-dabidai.vercel.app</a></p>
         <!-- ▼ 화면 1개 -->
         <div class="card screen">
-          <div class="thumb r-16x9"><div class="ph"><span><svg class="ico-s"><use href="#i-image"/></svg>핵심 화면 1</span></div></div>
-          <div><h3 class="t-17"><b>[화면 이름]</b></h3><p>[해결한 문제와 디자인 결정]</p></div>
+          <div class="thumb r-16x9"><img src="images/kp/dbsite-1.jpg" alt="다입찰 메인 화면" loading="lazy" style="object-fit:cover;object-position:top"></div>
+          <div><h3 class="t-17"><b>메인 화면</b></h3><p>사업자번호 하나로 시작하는 맞춤 입찰 알림 서비스라는 핵심을 첫 화면에서 바로 알 수 있도록, 실제 알림톡 화면을 크게 보여 주는 히어로로 구성했습니다.</p><a class="go-link" href="https://kpgroup-dabidai.vercel.app/index.html" target="_blank" rel="noopener">바로가기 <span aria-hidden="true">→</span></a></div>
         </div>
         <!-- ▲ -->
 
         <!-- ▼ 화면 1개 -->
         <div class="card screen">
-          <div class="thumb r-16x9"><div class="ph"><span><svg class="ico-s"><use href="#i-image"/></svg>핵심 화면 2</span></div></div>
-          <div><h3 class="t-17"><b>[화면 이름]</b></h3><p>[설명]</p></div>
+          <div class="thumb r-16x9"><img src="images/kp/dbsite-2.jpg" alt="다입찰 서비스 소개" loading="lazy" style="object-fit:cover;object-position:top"></div>
+          <div><h3 class="t-17"><b>서비스 소개</b></h3><p>알림 조건 설정부터 공고를 받아 보기까지의 흐름을 단계별로 나눠, 처음 보는 사람도 쓰임새를 빠르게 이해하도록 정리했습니다.</p><a class="go-link" href="https://kpgroup-dabidai.vercel.app/product.html" target="_blank" rel="noopener">바로가기 <span aria-hidden="true">→</span></a></div>
         </div>
         <!-- ▲ -->
 
         <!-- ▼ 화면 1개 -->
         <div class="card screen">
-          <div class="thumb r-16x9"><div class="ph"><span><svg class="ico-s"><use href="#i-image"/></svg>핵심 화면 3</span></div></div>
-          <div><h3 class="t-17"><b>[화면 이름]</b></h3><p>[설명]</p></div>
+          <div class="thumb r-16x9"><img src="images/kp/dbsite-3.jpg" alt="다입찰 요금 안내" loading="lazy" style="object-fit:cover;object-position:top"></div>
+          <div><h3 class="t-17"><b>요금 안내</b></h3><p>요금제별 제공 범위를 한눈에 비교할 수 있도록 카드형으로 정리하고, 추천 요금제를 강조해 선택을 돕습니다.</p><a class="go-link" href="https://kpgroup-dabidai.vercel.app/pricing.html" target="_blank" rel="noopener">바로가기 <span aria-hidden="true">→</span></a></div>
+        </div>
+        <!-- ▲ -->
+
+        <!-- ▼ 화면 1개 (나중에 추가: 글은 data-ek 이름으로 저장) -->
+        <div class="card screen">
+          <div class="thumb r-16x9"><img src="images/case-newsletter.png" alt="다입찰 뉴스레터" loading="lazy"></div>
+          <div><h3 class="t-17"><b data-ek="screen4-t">뉴스레터</b></h3><p data-ek="screen4-d">입찰 소식과 서비스 업데이트를 정기적으로 전하는 뉴스레터를 디자인해, 가입 후에도 꾸준히 서비스를 다시 찾도록 했습니다.</p><a class="go-link" href="https://kpgroup-dabidai-newsletter.vercel.app/newsletter.html" target="_blank" rel="noopener">바로가기 <span aria-hidden="true">→</span></a></div>
+        </div>
+        <!-- ▲ -->
+
+        <!-- ▼ 화면 1개 (나중에 추가: 글은 data-ek 이름으로 저장) -->
+        <div class="card screen">
+          <div class="thumb r-16x9"><img src="images/case-dashboard.png" alt="다입찰 대시보드" loading="lazy"></div>
+          <div><h3 class="t-17"><b data-ek="screen5-t">대시보드</b></h3><p data-ek="screen5-d">받은 공고와 알림 조건을 한 화면에서 확인하고 관리할 수 있는 사용자 대시보드를 설계했습니다.</p><a class="go-link" href="https://kpgroup-dabidai-dashboard.vercel.app" target="_blank" rel="noopener">바로가기 <span aria-hidden="true">→</span></a></div>
         </div>
         <!-- ▲ -->
       </section>
@@ -161,7 +177,7 @@
 
 <footer class="site-footer">
   <div class="container">
-    <span>© 2026 [이름]</span>
+    <span>© 2026 홍서담</span>
     <a href="mailto:your@email.com">[your@email.com]</a>
   </div>
 </footer>

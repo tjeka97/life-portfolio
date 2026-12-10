@@ -7,6 +7,7 @@
     var file=a.getAttribute('href').split('#')[0];
     var slug=file.replace(/^project-/,'').replace(/\.html$/,'');
     var title=get('meta:'+file+':title'), hero=get('drop:'+slug+'-hero');
+    if(hero==='none')hero=null; /* 상세페이지에서 대표 이미지를 지운 표시 — 목록 카드에는 덮어쓰지 않음 */
     var box=a.closest('.feature,.w-card,.card')||a;
     if(hero){var th=a.classList.contains('thumb')?a:a.querySelector('.thumb');
       if(th){th.innerHTML='<img alt="" src="'+hero+'" style="width:100%;height:100%;object-fit:cover;display:block">'}}

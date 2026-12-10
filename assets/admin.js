@@ -104,6 +104,8 @@
     mediaKeys.push(key);
     var orig = box.innerHTML, img0 = box.querySelector('img'), src0 = img0 && img0.getAttribute('src');
     function restore() { box.innerHTML = orig; addBar(); }
+    /* 지운 칸: 파일에 원래 들어 있던 이미지도 이 브라우저에서는 빈 칸으로 보이게 ('none' 표시를 저장) */
+    function clearBox() { box.style.background = ''; box.innerHTML = '<div class="ph"><span><svg class="ico-s"><use href="#i-image"/></svg>이미지를 넣어 주세요</span></div>'; addBar(); }
     function showImg(src) {
       var im = box.querySelector('img');
       if (im && img0 && !box.querySelector('.ph')) im.src = src;
@@ -126,9 +128,13 @@
           var m = u.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{6,})/); if (!m) { alert('유튜브 주소를 알아볼 수 없어요.'); return; }
           try { localStorage.setItem(key, 'yt:' + m[1]); } catch (_) {} vset(key, null); showYt(m[1]);
         } else if (c === 'ms-del') {
-          if (!confirm('이 칸의 이미지·영상을 처음 상태로 되돌릴까요?')) return;
-          try { localStorage.removeItem(key); } catch (_) {} vset(key, null);
-          box.style.background = ''; if (img0 && src0) { box.innerHTML = orig; addBar(); } else restore();
+          if (!confirm('이 칸의 이미지·영상을 지울까요?')) return;
+          vset(key, null);
+          if (orig.indexOf('<img') >= 0 || orig.indexOf('<video') >= 0 || orig.indexOf('<iframe') >= 0) {
+            try { localStorage.setItem(key, 'none'); } catch (_) {} clearBox();
+          } else {
+            try { localStorage.removeItem(key); } catch (_) {} box.style.background = ''; restore();
+          }
         }
       });
     }
@@ -144,7 +150,8 @@
       } else alert('이미지 또는 영상 파일만 넣을 수 있어요.');
     }
     var saved = null; try { saved = localStorage.getItem(key); } catch (_) {}
-    if (saved === 'video') vget(key, function (v) { if (v) showVideo(v); });
+    if (saved === 'none') clearBox();
+    else if (saved === 'video') vget(key, function (v) { if (v) showVideo(v); });
     else if (saved && saved.indexOf('yt:') === 0) showYt(saved.slice(3));
     else if (saved) showImg(saved);
     if (!window.PF_ADMIN) return;
